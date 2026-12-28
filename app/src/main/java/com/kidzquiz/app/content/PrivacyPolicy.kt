@@ -5,9 +5,9 @@ package com.kidzquiz.app.content
  * PrivacyPolicyTest checks that they match. Release builds stop until the three details are filled in.
  */
 object PrivacyPolicy {
-    private const val EFFECTIVE_DATE = "[DATE]"
-    private const val DEVELOPER = "[DEVELOPER NAME, AS SHOWN ON GOOGLE PLAY]"
-    private const val CONTACT_EMAIL = "[CONTACT EMAIL]"
+    private const val EFFECTIVE_DATE = "29 December 2026"
+    private const val DEVELOPER = "rakesh reddy tekulapally"
+    private const val CONTACT_EMAIL = "trakesh15@gmail.com"
 
     /** One block per line: "# " starts a heading and "• " starts a list item. */
     val blocks: List<String> = """
