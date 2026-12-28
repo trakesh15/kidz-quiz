@@ -49,12 +49,13 @@ fun KidzQuizApp(store: ProgressStore) {
     fun back(from: NavBackStackEntry): () -> Unit = {
         if (from.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) && nav.previousBackStackEntry != null) nav.popBackStack()
     }
+    val openPrivacy: () -> Unit = { nav.navigate("privacy") { launchSingleTop = true } }
     val start = remember { if (progress.nickname == null) "welcome" else "home" }
 
     NavHost(nav, startDestination = start) {
         composable("welcome") {
             var failed by remember { mutableStateOf(false) }
-            ProfileScreen(progress, failed, onBack = null) { name, grade ->
+            ProfileScreen(progress, failed, onBack = null, onPrivacy = openPrivacy) { name, grade ->
                 scope.launch {
                     failed = !store.trySaveProfile(name, grade)
                     if (!failed) nav.navigate("home") { popUpTo("welcome") { inclusive = true }; launchSingleTop = true }
@@ -63,13 +64,14 @@ fun KidzQuizApp(store: ProgressStore) {
         }
         composable("profile") { entry ->
             var failed by remember { mutableStateOf(false) }
-            ProfileScreen(progress, failed, onBack = back(entry)) { name, grade ->
+            ProfileScreen(progress, failed, onBack = back(entry), onPrivacy = openPrivacy) { name, grade ->
                 scope.launch {
                     failed = !store.trySaveProfile(name, grade)
                     if (!failed) nav.popBackStack("home", inclusive = false)
                 }
             }
         }
+        composable("privacy") { entry -> PrivacyScreen(back(entry)) }
         composable("home") {
             HomeScreen(
                 progress,

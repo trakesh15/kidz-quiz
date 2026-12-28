@@ -14,6 +14,7 @@ import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -32,7 +33,9 @@ import com.kidzquiz.app.model.Rules
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun ProfileScreen(progress: Progress, saveFailed: Boolean, onBack: (() -> Unit)?, onSave: (String, Int) -> Unit) {
+fun ProfileScreen(
+    progress: Progress, saveFailed: Boolean, onBack: (() -> Unit)?, onPrivacy: () -> Unit, onSave: (String, Int) -> Unit,
+) {
     var name by rememberSaveable { mutableStateOf(progress.nickname.orEmpty()) }
     // 0 means not chosen yet, so a new player has to pick.
     var grade by rememberSaveable { mutableIntStateOf(if (progress.nickname == null) 0 else progress.grade) }
@@ -72,5 +75,6 @@ fun ProfileScreen(progress: Progress, saveFailed: Boolean, onBack: (() -> Unit)?
             if (isNew) "Let's play!" else "Save", { onSave(name.trim(), grade) },
             enabled = name.isNotBlank() && grade in Rules.GRADES,
         )
+        TextButton(onPrivacy, Modifier.heightIn(min = 48.dp)) { Text("Privacy") }
     }
 }

@@ -64,3 +64,15 @@ dependencies {
 tasks.withType<Test>().configureEach {
     maxParallelForks = (Runtime.getRuntime().availableProcessors() / 2).coerceIn(1, 4)
 }
+
+// Stops a release from going out with "[CONTACT EMAIL]" and similar still in the privacy policy.
+val checkPrivacyPolicy = tasks.register("checkPrivacyPolicy") {
+    val policy = layout.projectDirectory.file("src/main/java/com/kidzquiz/app/content/PrivacyPolicy.kt").asFile
+    inputs.file(policy)
+    doLast {
+        if ("\"[" in policy.readText()) {
+            throw GradleException("Fill in the date, developer name and contact email in PrivacyPolicy.kt before making a release.")
+        }
+    }
+}
+tasks.matching { it.name == "preReleaseBuild" }.configureEach { dependsOn(checkPrivacyPolicy) }
