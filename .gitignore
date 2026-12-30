@@ -24,3 +24,7 @@ local.properties
 
 # Claude Code working copies
 /.claude/worktrees/
+
+# Built release files and Android Studio settings for this computer
+/app/release/
+/.idea/
